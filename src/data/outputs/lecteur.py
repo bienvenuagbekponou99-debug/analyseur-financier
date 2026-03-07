@@ -1,12 +1,12 @@
 import pandas as pd
 
-def lire_ficher(chemin_ficher):
-    if chemin_ficher.endswith(".xlsx"):
+def lire_fichier(chemin_fichier):
+    if chemin_fichier.endswith(".xlsx"):
        print("Lecteur Excel...")
-       donnees = pd.read_excel(chemin_ficher)
-    elif chemin_ficher .endswith(".csv"):
+       donnees = pd.read_excel(chemin_fichier)
+    elif chemin_fichier .endswith(".csv"):
         print("Lecteur CSV...")
-        donnees =pd.read_csv(chemin_ficher)
+        donnees =pd.read_csv(chemin_fichier)
     else:
         raise ValueError("Format non supporte.Utiliser .xlsx ou .csv")
     print("Ficher charge !")

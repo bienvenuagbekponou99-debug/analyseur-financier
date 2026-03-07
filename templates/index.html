@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Analyseur Financier</title>
+    <style>
+        body { font-family: Arial; background: #f0f0f0; text-align: center; }
+        h1 { color: #2c3e50; }
+        .carte { background: white; padding: 20px; margin: 20px auto; width: 400px; border-radius: 10px; }
+        .vert { color: green; font-size: 24px; }
+        .rouge { color: red; font-size: 24px; }
+        input { padding: 10px; margin: 10px; }
+        button { background: #2c3e50; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h1>📊 Analyseur Financier</h1>
+    <div class="carte">
+        <h2>Chargez votre fichier</h2>
+        <form method="POST" enctype="multipart/form-data">
+            <input type="file" name="fichier" accept=".csv,.xlsx"><br>
+            <button type="submit">Analyser</button>
+        </form>
+    </div>
+    {% if resultats %}
+    <div class="carte">
+        <h2>Résultats</h2>
+        <p>Total Revenus : <span class="vert">{{ resultats.total_revenus }} €</span></p>
+        <p>Total Dépenses : <span class="rouge">{{ resultats.total_depenses }} €</span></p>
+        <p>Bénéfice : <span class="vert">{{ resultats.benefice }} €</span></p>
+        <img src="/static/graphique.png" width="500">
+    </div>
+    {% endif %}
+</body>
+</html>
